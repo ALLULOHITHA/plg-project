@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Project Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Include Markedizer for Markdown if needed, otherwise just plain text renderer -->
+</head>
+
+<body class="dashboard-page">
+    <nav class="navbar glass-panel">
+        <div class="nav-brand">AI Project Gen</div>
+        <div class="nav-user">
+            <span class="greeting">Hello, <strong>{{ username }}</strong></span>
+            <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline">Logout</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <!-- Input Section -->
+        <section class="generator-section glass-panel">
+            <h2>Generate Your Academic Project</h2>
+            <p class="subtitle">Select your academic details and let AI suggest a tailored project idea.</p>
+
+            <form id="generate-form" class="generate-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="course">Course</label>
+                        <select id="course" name="course" required>
+                            <option value="" disabled selected>Select Course</option>
+                            <option value="B.Tech">B.Tech</option>
+                            <option value="M.Tech">M.Tech</option>
+                            <option value="BCA">BCA</option>
+                            <option value="MCA">MCA</option>
+                            <option value="B.Sc">B.Sc</option>
+                            <option value="BA">BA</option>
+                            <option value="B.Com">B.Com</option>
+                            <option value="MBA">MBA</option>
+                            <option value="Diploma">Diploma</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="branch">Branch / Specialization</label>
+                        <select id="branch" name="branch" required>
+                            <option value="" disabled selected>Select Branch</option>
+                            <!-- Branches populated dynamically via JavaScript -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="level">Difficulty Level</label>
+                        <select id="level" name="level" required>
+                            <option value="" disabled selected>Select Level</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="generate-btn" class="btn btn-primary btn-large">
+                        <span class="btn-text">Generate Project Idea</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results-section hidden">
+            <style>
+                .projects-container {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2rem;
+                    margin-top: 1.5rem;
+                }
+            </style>
+            <h2>Generated Projects</h2>
+            <div id="projects-container" class="projects-container">
+                <!-- Project cards injected here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
